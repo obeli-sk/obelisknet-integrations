@@ -1,0 +1,10 @@
+[package]
+name = "obelisknet-lightpanda-policy"
+description = "Browser integration policy: allowed hosts, user agents, execution IDs"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+regex = "1"
