@@ -100,6 +100,7 @@ pub struct Reporting {
     pub policy: String,
     /// The host's hint, and whether the session is a debug one.
     pub denial_hint: Option<(super::DenialHint, bool)>,
+    pub debug_port: Option<u16>,
 }
 
 #[derive(Default)]
@@ -217,11 +218,15 @@ impl Log {
             .and_then(url::Url::port_or_known_default)
             .unwrap_or_default();
         // An entry that would allow it; with `request`, one for the host exists but does not
-        // allow this method and URL.
+        // allow this method and URL. None can move a request across the debug server boundary.
+        let to_debug = scheme == "http"
+            && Some(port) == reporting.debug_port
+            && obelisknet_lightpanda_policy::DEBUG_HOSTS.contains(&host);
         let hint = parsed
             .as_ref()
             .filter(|_| matches!(denied_by, DeniedBy::Host | DeniedBy::Request))
             .zip(reporting.denial_hint)
+            .filter(|(_, (_, debug))| *debug == to_debug)
             .map(|(parsed, (hint, debug))| {
                 hint(debug, &parsed.origin().ascii_serialization(), method)
             });

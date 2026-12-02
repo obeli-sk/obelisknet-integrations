@@ -516,6 +516,7 @@ impl State {
             session_id: id.to_owned(),
             policy: self.policy.clone(),
             denial_hint: self.denial_hint.map(|hint| (hint, rules.is_debug())),
+            debug_port: self.settings.debug.as_ref().map(|debug| debug.port),
         }));
         let user_agent = opened
             .user_agent
