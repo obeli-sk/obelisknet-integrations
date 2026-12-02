@@ -17,3 +17,6 @@ for the ignored end-to-end test:
 ```sh
 nix develop -c cargo test -- --include-ignored
 ```
+
+`scripts/update-injected-script.sh [version]` vendors Playwright's injected script (Apache-2.0),
+which locators and actionability checks run in each page.
