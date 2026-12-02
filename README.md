@@ -3,8 +3,11 @@
 The browser integration's HTTP service: Lightpanda sessions driven by step batches, for Obelisk
 components that cannot speak CDP.
 
-- `crates/policy`: the app.toml browser table, `allowed_host` entries, user agents and the `Obelisk-Int-Execution-Id` check.
-  No runtime, so it builds for WASM.
+- `crates/policy`: what the service enforces: resolved settings, `allowed_host` entries, user
+  agents and the `Obelisk-Int-Execution-Id` check. No runtime, so it builds for WASM.
+- `crates/app-toml`: the app.toml browser table, resolved into settings. Hosts read app.toml
+  through it; the service never does. A debug entry starts with the `public_env` variable declared
+  as the `debug` server's `http-server-url`, which resolves to the host's debug port.
 - `crates/service`: the session API, CDP over the browser's unix socket, request interception,
   session logs and denial system events.
 

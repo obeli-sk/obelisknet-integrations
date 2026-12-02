@@ -98,6 +98,8 @@ pub struct Reporting {
     pub session_id: String,
     /// Digest of the `allowed_host` entries: a changed policy reports its denials again.
     pub policy: String,
+    /// The host's hint, and whether the session is a debug one.
+    pub denial_hint: Option<(super::DenialHint, bool)>,
 }
 
 #[derive(Default)]
@@ -216,14 +218,12 @@ impl Log {
             .unwrap_or_default();
         // An entry that would allow it; with `request`, one for the host exists but does not
         // allow this method and URL.
-        let app_toml = parsed
+        let hint = parsed
             .as_ref()
             .filter(|_| matches!(denied_by, DeniedBy::Host | DeniedBy::Request))
-            .map(|parsed| {
-                format!(
-                    "[[cloud.integrations.browser.allowed_host]]\npattern = \"{}\"\nmethods = [\"{method}\"]",
-                    parsed.origin().ascii_serialization()
-                )
+            .zip(reporting.denial_hint)
+            .map(|(parsed, (hint, debug))| {
+                hint(debug, &parsed.origin().ascii_serialization(), method)
             });
         reporting.reporter.warn(
             sysevent::REQUEST_DENIED,
@@ -241,7 +241,7 @@ impl Log {
                 "port": port,
                 "resource_type": resource_type,
                 "denied_by": denied_by,
-                "app_toml": app_toml,
+                "app_toml": hint,
             }),
         );
     }
