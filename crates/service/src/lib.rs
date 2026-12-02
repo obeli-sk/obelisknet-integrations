@@ -13,6 +13,7 @@ use hyper_util::rt::TokioIo;
 use obelisknet_lightpanda_policy::{
     AllowedHost, DEFAULT_USER_AGENT, EXECUTION_ID_HEADER, execution_id,
 };
+pub use obelisknet_lightpanda_policy::{AllowedHostEntry, Settings};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use std::{
@@ -51,28 +52,6 @@ const MAX_REQUEST: usize = 4 << 20;
 const STARTUP: Duration = Duration::from_secs(15);
 /// Wall-clock TTL checks; a resumed machine ends expired sessions at the next one.
 const EXPIRY_CHECK: Duration = Duration::from_secs(1);
-
-/// The app's browser integration settings.
-#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Eq)]
-#[serde(deny_unknown_fields)]
-pub struct Settings {
-    pub allowed_host: Vec<AllowedHostEntry>,
-    /// Allows debug sessions, which reach only the loopback `debug` http_server.
-    pub debug: bool,
-    pub max_sessions: u32,
-    pub session_memory_mb: u32,
-    pub max_ttl_s: u32,
-    pub user_agent: Option<String>,
-}
-
-/// One `allowed_host` entry as configured.
-#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Eq)]
-#[serde(deny_unknown_fields)]
-pub struct AllowedHostEntry {
-    pub pattern: String,
-    pub methods: Vec<String>,
-    pub request_url_regex: Option<String>,
-}
 
 /// Where the service listens and which loopback port debug sessions reach.
 #[derive(Clone, Copy, Debug)]
