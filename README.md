@@ -20,3 +20,9 @@ nix develop -c cargo test -- --include-ignored
 
 `scripts/update-injected-script.sh [version]` vendors Playwright's injected script (Apache-2.0),
 which locators and actionability checks run in each page.
+
+## License
+
+MIT, see [LICENSE](LICENSE). Lightpanda is AGPL-3.0 and runs as a separate process, never linked.
+Playwright's injected script is Apache-2.0, with its license and notice in
+`crates/service/src/injected/`.

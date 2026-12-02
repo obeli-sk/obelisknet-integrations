@@ -23,6 +23,8 @@
           dontUnpack = true;
           nativeBuildInputs = [ pkgs.autoPatchelfHook ];
           installPhase = "install -Dm755 $src $out/bin/lightpanda";
+          # Run as a separate process, never linked.
+          meta.license = pkgs.lib.licenses.agpl3Only;
         };
       in
       {
