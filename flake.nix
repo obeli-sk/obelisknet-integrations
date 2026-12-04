@@ -33,7 +33,12 @@
           default = lightpanda;
         };
         devShells.default = pkgs.mkShell {
-          packages = [ rustToolchain lightpanda ];
+           packages = with pkgs; [
+             rustToolchain
+             lightpanda
+             jq
+             yq-go
+          ];
           LIGHTPANDA = "${lightpanda}/bin/lightpanda";
         };
       });
