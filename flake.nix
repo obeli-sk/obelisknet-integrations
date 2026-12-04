@@ -15,10 +15,10 @@
         # The release binary, linked against glibc only; patched for the nix loader.
         lightpanda = pkgs.stdenv.mkDerivation {
           pname = "lightpanda";
-          version = "1.0.4";
+          version = "1.0.6";
           src = pkgs.fetchurl {
-            url = "https://github.com/lightpanda-io/browser/releases/download/1.0.4/lightpanda-x86_64-linux";
-            hash = "sha256-fSJlESmQEgOr25XGT0kGnEnoj1IR9NjExoKMEjxK2rQ=";
+            url = "https://github.com/lightpanda-io/browser/releases/download/1.0.6/lightpanda-x86_64-linux";
+            hash = "sha256-qb/0wLhJhDPNFtgWWl5bRxgeVpDUyOHwEdYB8fLopGc=";
           };
           dontUnpack = true;
           nativeBuildInputs = [ pkgs.autoPatchelfHook ];
