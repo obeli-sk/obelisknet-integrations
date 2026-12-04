@@ -14,6 +14,11 @@ components that cannot speak CDP.
 The service never starts a browser itself. Each consumer implements `Launcher`, `Spawner` and
 `Process`, and decides how the browser runs and what confines it.
 
+The service uses the root execution ID from Obelisk's reserved header to scope session status,
+steps, and logs, including retained logs after a session closes. A workflow can open a session
+in one activity and use it in another. Callers from other roots can list open sessions and
+delete them for cleanup.
+
 The flake pins the Lightpanda release as `packages.lightpanda`. Its dev shell sets `LIGHTPANDA`
 for the ignored end-to-end test:
 
