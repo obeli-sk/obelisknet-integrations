@@ -19,6 +19,22 @@ steps, and logs, including retained logs after a session closes. A workflow can 
 in one activity and use it in another. Callers from other roots can list open sessions and
 delete them for cleanup.
 
+## Browser diagnostics
+
+Read `GET /v1/sessions/{id}/log` for timestamped page diagnostics, including events that
+arrive between step batches. Pass `?after={seq}` to read entries after the last sequence number.
+
+- `kind: "page_error"` carries the exception `message`, an `unhandled_rejection` boolean,
+  and the source `url`, `line` and `column` when available. Line and column start at one.
+- `kind: "console"` carries a `level` and a text `message` built from the console arguments.
+  Sessions capture `warn` and `error` by default. Send `{"verbose_console":true}` when creating
+  a session with `POST /v1/sessions` to include `info`, `log` and `debug`.
+
+Page diagnostics can accompany a successful step. A directly thrown `evaluate` exception is
+reported in that step's `results[].error`. Diagnostic messages are limited to 4096 bytes and
+use the session's sensitive-fill redaction. Sessions retain the latest 100 console messages
+and the latest 500 other entries. Both share the same sequence numbers and eviction count.
+
 The flake pins the Lightpanda release as `packages.lightpanda`. Its dev shell sets `LIGHTPANDA`
 for the ignored end-to-end test:
 
