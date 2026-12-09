@@ -44,8 +44,8 @@ reported in that step's `results[].error`. Diagnostic messages are limited to 40
 use the session's sensitive-fill redaction. Sessions retain the latest 100 console messages
 and the latest 500 other entries. Both share the same sequence numbers and eviction count.
 
-The flake pins the Lightpanda release as `packages.lightpanda`. Its dev shell sets `LIGHTPANDA`
-for the ignored end-to-end test:
+The flake pins the Lightpanda release as `packages.lightpanda`, for x86_64 and aarch64 Linux and
+aarch64 macOS. Its dev shell sets `LIGHTPANDA` for the ignored end-to-end test:
 
 ```sh
 nix develop -c cargo test -p obelisknet-lightpanda -- --include-ignored
