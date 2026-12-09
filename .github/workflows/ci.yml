@@ -27,11 +27,8 @@ jobs:
       - name: Populate the nix store
         run: nix develop --command echo
 
-      - name: Format
-        run: nix develop --command cargo fmt --all --check
-
-      - name: Clippy
-        run: nix develop --command cargo clippy --locked --workspace --all-targets -- -D warnings
+      - name: Format and clippy
+        run: nix develop --command scripts/clippy.sh
 
       # Obelisk activities and workflows use the policy crates.
       - name: Build the policy crates for WASM
