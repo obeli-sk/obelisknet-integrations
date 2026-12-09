@@ -7,6 +7,12 @@ Lightpanda binary.
 Each integration has a `policy` crate with no runtime, so Obelisk activities and workflows can build
 it for WASM, and a `service` crate. Crate names keep their integration prefix.
 
+## LLM
+
+- `crates/llm/policy`: what the LLM integration forwards: the request fields each API allows, the
+  API rules that add `obelisk_apis` to the model list (with the cloud's defaults) and the `default`
+  model. The cloud's gateway and `obelisknet-local` both forward through it.
+
 ## Browser
 
 The browser integration's HTTP service: Lightpanda sessions driven by step batches, for Obelisk
