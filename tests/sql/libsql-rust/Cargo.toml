@@ -1,0 +1,12 @@
+[package]
+name = "libsql-rust-test"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+# Not part of the root workspace: the libSQL client is a heavy test-only dependency.
+[workspace]
+
+[dependencies]
+libsql = { version = "0.9.30", default-features = false, features = ["remote", "tls"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }

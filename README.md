@@ -56,8 +56,9 @@ which locators and actionability checks run in each page.
 
 ## SQL
 
-The SQL integration's HTTP service: one SQLite file served over Hrana v2 (`POST /v2/pipeline`),
-the protocol `@libsql/client` and other libSQL clients speak over HTTP.
+The SQL integration's HTTP service: one SQLite file served over Hrana with JSON, the protocol
+libSQL clients speak over HTTP. `@libsql/client` uses v2 (`POST /v2/pipeline`). The Rust `libsql`
+crate uses v3 (`POST /v3/pipeline`, and `POST /v3/cursor` for rows).
 
 - `crates/sql/policy`: the app.toml `type = "sql"` settings, migration file names, checksums and
   the prefix rule for applied migrations. No runtime, so it builds for WASM.
@@ -67,7 +68,10 @@ the protocol `@libsql/client` and other libSQL clients speak over HTTP.
 
 - Batons are refused: every pipeline runs in its own stream. Use `batch` with conditions for
   transactions. A pipeline that leaves a transaction open is rolled back and answered with 400.
-- `store_sql` and `close_sql` work within one pipeline.
+- `store_sql` and `close_sql` work within one pipeline. `describe` prepares without running.
+- A cursor runs its batch to completion before answering, then writes the entries as
+  newline-delimited JSON. Protobuf (`/v3-protobuf`) and WebSockets are not served.
+- Blob base64 may omit padding; responses pad it.
 - Statements that only read run on `query_only` reader connections. Writes share one writer
   connection, and a write is answered after `Syncer::sync` returns. Concurrent writes share a sync.
 - Each statement has a deadline (5 s by default, `SQLITE_INTERRUPT`). `max_page_count` caps the
@@ -90,6 +94,7 @@ content changed, or a gap among the known versions, is an error.
 nix develop -c cargo test --workspace
 nix develop -c cargo run --example serve -- /tmp/app.sqlite 9298
 cd tests/sql/libsql-client && npm install && SQL_URL=http://127.0.0.1:9298 node --test
+cd tests/sql/libsql-rust && SQL_URL=http://127.0.0.1:9298 nix develop -c cargo run
 ```
 
 ## License
