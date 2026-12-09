@@ -4,8 +4,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-version=${1:-$(cat crates/service/src/injected/VERSION)}
-out=crates/service/src/injected
+version=${1:-$(cat crates/browser/service/src/injected/VERSION)}
+out=crates/browser/service/src/injected
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 

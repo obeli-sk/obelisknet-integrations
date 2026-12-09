@@ -33,11 +33,12 @@ jobs:
       - name: Clippy
         run: nix develop --command cargo clippy --locked --workspace --all-targets -- -D warnings
 
-      # Obelisk activities and workflows use the policy crate.
-      - name: Build the policy crate for WASM
+      # Obelisk activities and workflows use the policy crates.
+      - name: Build the policy crates for WASM
         run: |
-          nix develop --command cargo build --locked -p obelisknet-lightpanda-policy --target wasm32-wasip2
-          nix develop --command cargo build --locked -p obelisknet-lightpanda-policy --target wasm32-unknown-unknown
+          for target in wasm32-wasip2 wasm32-unknown-unknown; do
+            nix develop --command cargo build --locked -p obelisknet-lightpanda-policy -p obelisknet-sql-policy --target "$target"
+          done
 
       - name: Test
         run: nix develop --command cargo test --locked --workspace -- --include-ignored
