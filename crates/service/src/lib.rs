@@ -89,7 +89,11 @@ pub async fn handle(db: &Arc<Database>, request: Request<Incoming>) -> Response<
                         serde_json::to_vec(&result).expect("serializable"),
                     );
                     // Tells the Studio whether to offer edits.
-                    let granted = if access == Access::Read { "read" } else { "write" };
+                    let granted = if access == Access::Read {
+                        "read"
+                    } else {
+                        "write"
+                    };
                     response
                         .headers_mut()
                         .insert(ACCESS_HEADER, HeaderValue::from_static(granted));
