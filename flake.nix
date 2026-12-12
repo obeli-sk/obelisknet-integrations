@@ -15,16 +15,16 @@
         # The release binaries. Linux ones link glibc only and are patched for the nix loader; macOS
         # ones are signed and link system frameworks only.
         lightpandaReleases = {
-          x86_64-linux = { asset = "x86_64-linux"; hash = "sha256-lVSRhjsO7IySogk2lyBdMxqJRBdJZbo/dyxnSS46TRY="; };
-          aarch64-linux = { asset = "aarch64-linux"; hash = "sha256-qxKMTuPkiSeBvhF/DB7+e6ALcZIv0S5QdWirT0hhBRE="; };
-          aarch64-darwin = { asset = "aarch64-macos"; hash = "sha256-XdaEgfFD03O94h4dfFZ7OeNtli7YrN35X2mSz86vu7w="; };
+          x86_64-linux = { asset = "x86_64-linux"; hash = "sha256-c1LlOaoeL4Y1Wh4p8HyT85VnMC8YPwvC7Db/xvF5Lqo="; };
+          aarch64-linux = { asset = "aarch64-linux"; hash = "sha256-n0P3i4c3xKw3sDGkiylDqdgWgKLFS9ypHT2yFRepgcg="; };
+          aarch64-darwin = { asset = "aarch64-macos"; hash = "sha256-V461WWUBf+rOcysp29q0BxzdqtsrbEXjiguGQhBE93Q="; };
         };
         release = lightpandaReleases.${system};
         lightpanda = pkgs.stdenv.mkDerivation {
           pname = "lightpanda";
-          version = "1.0.7";
+          version = "1.0.8";
           src = pkgs.fetchurl {
-            url = "https://github.com/lightpanda-io/browser/releases/download/1.0.7/lightpanda-${release.asset}";
+            url = "https://github.com/lightpanda-io/browser/releases/download/1.0.8/lightpanda-${release.asset}";
             inherit (release) hash;
           };
           dontUnpack = true;
